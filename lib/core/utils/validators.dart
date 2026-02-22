@@ -1,0 +1,111 @@
+class Validators {
+  Validators._();
+
+  static String? name(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Name is required';
+    }
+    if (value.length < 2) {
+      return 'Name must be at least 2 characters';
+    }
+    return null;
+  }
+
+  static String? email(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Email is required';
+    }
+    final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+    if (!emailRegex.hasMatch(value)) {
+      return 'Please enter a valid email';
+    }
+    return null;
+  }
+
+  static String? password(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Password is required';
+    }
+    if (value.length < 8) {
+      return 'Password must be at least 8 characters';
+    }
+    return null;
+  }
+
+  static String? confirmPassword(String? value, String password) {
+    if (value == null || value.isEmpty) {
+      return 'Please confirm your password';
+    }
+    if (value != password) {
+      return 'Passwords do not match';
+    }
+    return null;
+  }
+
+  static String? required(String? value, [String fieldName = 'This field']) {
+    if (value == null || value.isEmpty) {
+      return '$fieldName is required';
+    }
+    return null;
+  }
+
+  static String? phone(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Phone number is required';
+    }
+    // Kenya phone format: +254XXXXXXXXX or 07XXXXXXXX or 01XXXXXXXX
+    final phoneRegex = RegExp(r'^(\+254|0)[17]\d{8}$');
+    if (!phoneRegex.hasMatch(value.replaceAll(' ', ''))) {
+      return 'Please enter a valid Kenyan phone number';
+    }
+    return null;
+  }
+
+  static String? idNumber(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'ID number is required';
+    }
+    if (value.length < 7 || value.length > 8) {
+      return 'Please enter a valid ID number';
+    }
+    return null;
+  }
+
+  static String? plateNumber(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Plate number is required';
+    }
+    // Kenya plate format: KXX 000X or KXX000X
+    final plateRegex =
+        RegExp(r'^K[A-Z]{2}\s?\d{3}[A-Z]$', caseSensitive: false);
+    if (!plateRegex.hasMatch(value)) {
+      return 'Please enter a valid plate number (e.g., KAA 123A)';
+    }
+    return null;
+  }
+
+  static String? minLength(
+    String? value,
+    int minLength, [
+    String fieldName = 'This field',
+  ]) {
+    if (value == null || value.isEmpty) {
+      return '$fieldName is required';
+    }
+    if (value.length < minLength) {
+      return '$fieldName must be at least $minLength characters';
+    }
+    return null;
+  }
+
+  static String? maxLength(
+    String? value,
+    int maxLength, [
+    String fieldName = 'This field',
+  ]) {
+    if (value != null && value.length > maxLength) {
+      return '$fieldName must not exceed $maxLength characters';
+    }
+    return null;
+  }
+}
